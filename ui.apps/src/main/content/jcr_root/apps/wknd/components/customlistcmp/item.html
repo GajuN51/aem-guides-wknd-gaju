@@ -1,0 +1,18 @@
+<template data-sly-template.item="${@ listObj, listItem}">
+    <article>
+        <a href="${listItem.path @ extension='html'}"
+           data-sly-unwrap="${!listObj.linkItems}">
+            <span class="cmp-list__item-title">
+                ${listItem.pageTitle || listItem.name}
+            </span>
+            <span data-sly-test="${listObj.showModificationDate}"
+                  class="cmp-list__item-date">
+                ${listItem.lastModified}
+            </span>
+            <span data-sly-test="${listObj.showDescription}"
+                  class="cmp-list__item-description">
+                ${listItem.description}
+            </span>
+        </a>
+    </article>
+</template>

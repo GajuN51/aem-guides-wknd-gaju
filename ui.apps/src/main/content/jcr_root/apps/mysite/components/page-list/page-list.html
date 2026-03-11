@@ -1,0 +1,60 @@
+<!--/*
+    Page List Component with Pagination using AEM Selectors
+    Selector URL pattern: /content/mysite/us/en.p1.html
+*/-->
+<sly data-sly-use.model="com.adobe.aem.guides.wknd.core.gaju.models.PageListModel"
+     data-sly-use.wcmmode="wcm/foundation/components/utils/WCMMode"/>
+
+<div class="page-list cmp-list">
+
+    <!--/* Section Title */-->
+    <sly data-sly-test="${model.sectionTitle}">
+        <h2 class="cmp-list__title">${model.sectionTitle @ context='html'}</h2>
+    </sly>
+
+    <!--/* List Items */-->
+    <ul class="cmp-list__items">
+        <sly data-sly-list.item="${model.listItems}">
+            <li class="cmp-list__item">
+                <a class="cmp-list__item-link"
+                   href="${item.url @ context='uri'}"
+                   title="${item.title @ context='attribute'}">
+                    <span class="cmp-list__item-title">
+                        ${item.title @ context='html'}
+                    </span>
+                    <sly data-sly-test="${item.description}">
+                        <p class="cmp-list__item-description">
+                            ${item.description @ context='html'}
+                        </p>
+                    </sly>
+                </a>
+            </li>
+        </sly>
+    </ul>
+
+    <!--/* Pagination - all conditions computed in Java model */-->
+    <sly data-sly-test="${model.hasMultiplePages}">
+        <nav class="cmp-list__pagination" aria-label="Pagination">
+
+            <sly data-sly-test="${model.hasPreviousPage}">
+                <a class="cmp-list__pagination-prev"
+                   href="${model.previousPageUrl @ context='uri'}">
+                    &laquo; Previous
+                </a>
+            </sly>
+
+            <span class="cmp-list__pagination-info">
+                Page ${model.currentPageDisplay} of ${model.totalPages}
+            </span>
+
+            <sly data-sly-test="${model.hasNextPage}">
+                <a class="cmp-list__pagination-next"
+                   href="${model.nextPageUrl @ context='uri'}">
+                    Next &raquo;
+                </a>
+            </sly>
+
+        </nav>
+    </sly>
+
+</div>

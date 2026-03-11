@@ -1,0 +1,101 @@
+<!--/*
+    Custom List Component - customlistcmp.html
+    Features:
+    - Section title with optional item count badge
+    - Page thumbnail image from page properties
+    - Featured label badge from hardcoded component property
+    - Show/hide description and date via dialog
+    - Custom CSS class on wrapper
+    - Pagination via URL selectors (.p1.html, .p2.html ...)
+*/-->
+<sly data-sly-use.model="com.adobe.aem.guides.wknd.core.gaju.models.PageListModel"/>
+
+<div class="cmp-customlist ${properties.customCssClass @ context='attribute'}">
+
+    <!--/* Section Title with optional item count badge */-->
+    <sly data-sly-test="${model.sectionTitle}">
+        <div class="cmp-customlist__header">
+            <h2 class="cmp-customlist__title">
+                ${model.sectionTitle @ context='html'}
+            </h2>
+            <sly data-sly-test="${properties.showItemCount == 'true'}">
+                <span class="cmp-customlist__count">${model.totalItemCount} pages</span>
+            </sly>
+        </div>
+    </sly>
+
+    <!--/* List Items */-->
+    <ul class="cmp-customlist__items">
+        <sly data-sly-list.item="${model.listItems}">
+            <li class="cmp-customlist__item">
+                <a class="cmp-customlist__item-link" href="${item.url @ context='uri'}">
+
+                    <!--/* Thumbnail image from page properties */-->
+                    <div class="cmp-customlist__item-image">
+                        <sly data-sly-test="${item.thumbnail}">
+                            <img src="${item.thumbnail @ context='uri'}"
+                                 alt="${item.title @ context='attribute'}"
+                                 class="cmp-customlist__item-img"/>
+                        </sly>
+                        <sly data-sly-test="${!item.thumbnail}">
+                            <div class="cmp-customlist__item-img-placeholder">
+                                <span>${item.title @ context='html'}</span>
+                            </div>
+                        </sly>
+                    </div>
+
+                    <!--/* Text content */-->
+                    <div class="cmp-customlist__item-body">
+
+                        <div class="cmp-customlist__item-top">
+                            <span class="cmp-customlist__item-title">
+                                ${item.title @ context='html'}
+                            </span>
+                            <!--/* Featured badge - set featuredLabel property in CRXDE on subpage */-->
+                            <sly data-sly-test="${item.featuredLabel}">
+                                <span class="cmp-customlist__item-badge">
+                                    ${item.featuredLabel @ context='html'}
+                                </span>
+                            </sly>
+                        </div>
+
+                        <!--/* Description toggled via Item Settings tab */-->
+                        <sly data-sly-test="${properties.showDescription == 'true' && item.description}">
+                            <p class="cmp-customlist__item-desc">
+                                ${item.description @ context='html'}
+                            </p>
+                        </sly>
+
+                        <!--/* Date toggled via Item Settings tab */-->
+                        <sly data-sly-test="${properties.showModificationDate == 'true' && item.lastModified}">
+                            <span class="cmp-customlist__item-date">
+                                ${item.lastModified @ context='html'}
+                            </span>
+                        </sly>
+
+                        <span class="cmp-customlist__item-arrow">&#8594;</span>
+                    </div>
+
+                </a>
+            </li>
+        </sly>
+    </ul>
+
+    <!--/* Pagination */-->
+    <sly data-sly-test="${model.hasMultiplePages}">
+        <nav class="cmp-customlist__pagination" aria-label="Pagination">
+            <sly data-sly-test="${model.hasPreviousPage}">
+                <a class="cmp-customlist__pagination-btn"
+                   href="${model.previousPageUrl @ context='uri'}">&laquo; Previous</a>
+            </sly>
+            <span class="cmp-customlist__pagination-info">
+                Page ${model.currentPageDisplay} of ${model.totalPages}
+            </span>
+            <sly data-sly-test="${model.hasNextPage}">
+                <a class="cmp-customlist__pagination-btn"
+                   href="${model.nextPageUrl @ context='uri'}">Next &raquo;</a>
+            </sly>
+        </nav>
+    </sly>
+
+</div>

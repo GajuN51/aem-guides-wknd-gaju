@@ -1,0 +1,73 @@
+<!--/*
+    Title and Text Component - titletextcmp.html
+    Fields: title, titleLevel, text, linkUrl, linkText, theme
+*/-->
+<div class="cmp-titletext cmp-titletext--${properties.theme @ context='attribute'}"
+     data-cmp-is="titletext">
+
+    <!--/* Title - using data-sly-element for dynamic heading level */-->
+    <sly data-sly-test="${properties.title}">
+
+        <!--/* H1 */-->
+        <sly data-sly-test="${properties.titleLevel == 'h1'}">
+            <h1 class="cmp-titletext__title">
+                <sly data-sly-test="${properties.linkUrl}">
+                    <a class="cmp-titletext__title-link"
+                       href="${properties.linkUrl @ context='uri'}">${properties.title @ context='html'}</a>
+                </sly>
+                <sly data-sly-test="${!properties.linkUrl}">${properties.title @ context='html'}</sly>
+            </h1>
+        </sly>
+
+        <!--/* H2 (default) */-->
+        <sly data-sly-test="${properties.titleLevel == 'h2' || !properties.titleLevel}">
+            <h2 class="cmp-titletext__title">
+                <sly data-sly-test="${properties.linkUrl}">
+                    <a class="cmp-titletext__title-link"
+                       href="${properties.linkUrl @ context='uri'}">${properties.title @ context='html'}</a>
+                </sly>
+                <sly data-sly-test="${!properties.linkUrl}">${properties.title @ context='html'}</sly>
+            </h2>
+        </sly>
+
+        <!--/* H3 */-->
+        <sly data-sly-test="${properties.titleLevel == 'h3'}">
+            <h3 class="cmp-titletext__title">
+                <sly data-sly-test="${properties.linkUrl}">
+                    <a class="cmp-titletext__title-link"
+                       href="${properties.linkUrl @ context='uri'}">${properties.title @ context='html'}</a>
+                </sly>
+                <sly data-sly-test="${!properties.linkUrl}">${properties.title @ context='html'}</sly>
+            </h3>
+        </sly>
+
+        <!--/* H4 */-->
+        <sly data-sly-test="${properties.titleLevel == 'h4'}">
+            <h4 class="cmp-titletext__title">
+                <sly data-sly-test="${properties.linkUrl}">
+                    <a class="cmp-titletext__title-link"
+                       href="${properties.linkUrl @ context='uri'}">${properties.title @ context='html'}</a>
+                </sly>
+                <sly data-sly-test="${!properties.linkUrl}">${properties.title @ context='html'}</sly>
+            </h4>
+        </sly>
+
+    </sly>
+
+    <!--/* Body text */-->
+    <sly data-sly-test="${properties.text}">
+        <div class="cmp-titletext__text">
+            ${properties.text @ context='html'}
+        </div>
+    </sly>
+
+    <!--/* Call to action button */-->
+    <sly data-sly-test="${properties.linkUrl && properties.linkText}">
+        <a class="cmp-titletext__cta"
+           href="${properties.linkUrl @ context='uri'}">
+            ${properties.linkText @ context='html'}
+            <span class="cmp-titletext__cta-arrow">&#8594;</span>
+        </a>
+    </sly>
+
+</div>
